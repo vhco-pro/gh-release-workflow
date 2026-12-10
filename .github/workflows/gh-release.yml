@@ -49,7 +49,7 @@ jobs:
           fetch-tags: true
       - name: Calculate the version and push its exact tag
         id: version
-        uses: michielvha/gitversion-tag-action@4e32ff0e81b5a0933e1cf25c4848a7490d4fe0bf # v7.0.6
+        uses: michielvha/gitversion-tag-action@c404e130cd8075e7e78a5192e2355356bc25357c # v7.0.9
         with:
           prefix: v
           dry-run: ${{ inputs.dry-run }}
@@ -58,7 +58,7 @@ jobs:
       # release is never changed.
       - name: Publish the release
         id: publish
-        uses: vhco-pro/gh-release-action@7d87a95717a08e5ada8b7291ab06813cd36427ef # v0.2.0
+        uses: vhco-pro/gh-release-action@9ce51748a12cd532e520b3bfedcfe61818a8af78 # v0.2.1
         with:
           tag: v${{ steps.version.outputs.semVer }}
           dry-run: ${{ inputs.dry-run }}
