@@ -34,6 +34,24 @@ A run that computes an already tagged version publishes the release if an
 earlier run tagged it but failed to publish. An existing release is never
 changed.
 
+## Publish project documentation
+
+Projects can opt in to [the Pages workflow](.github/workflows/docs-pages.yml)
+alongside their release workflow. The site owns its content and build command.
+Commit a `package-lock.json` and an `npm run build` script that writes `dist/`
+under `site/` or the directory supplied as `site-directory`. For a project site,
+build assets and direct links for the repository path under `github.io`.
+
+Select **GitHub Actions** in the project repository's Pages settings. Copy
+[the caller example](examples/docs-pages/docs-pages.yml) into the project and
+replace `FULL_COMMIT_SHA` with the commit that supplies the workflow. The example
+builds when docs change on `main` and supports manual runs.
+
+Deployment defaults to off. With `deploy: true`, a successful push or manual
+run on the default branch publishes the site's artifact to the `github-pages`
+environment. Only the deploy job receives Pages and OIDC write permissions.
+The workflow returns `page-url` after deployment.
+
 ## This repository
 
 [release.yml](.github/workflows/release.yml) releases this repository with its
